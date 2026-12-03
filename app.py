@@ -1,25 +1,23 @@
-import os
+import json
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import mysql.connector
 import streamlit as st
-from dotenv import load_dotenv
 from streamlit_option_menu import option_menu
 
-load_dotenv()
+with open("config.json", "r") as file:
+    config = json.load(file)
 
-st.set_page_config(
-    page_title="Flipkart Product Analytics",
-    layout="wide"
-)
-# MySQL Connection Done
+# Connect to MySQL
 mydb = mysql.connector.connect(
-    host=os.getenv("DB_HOST"),
-    user=os.getenv("DB_USER"),
-    password=os.getenv("DB_PASSWORD"),
-    database=os.getenv("DB_NAME")
+    host=config["DB_HOST"],
+    port=config["DB_PORT"],
+    user=config["DB_USER"],
+    password=config["DB_PASSWORD"],
+    database=config["DB_NAME"]
 )
+
 mycursor = mydb.cursor()
 
 # Navigation Page
