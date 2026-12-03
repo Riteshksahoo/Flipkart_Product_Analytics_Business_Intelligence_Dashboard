@@ -4,85 +4,193 @@
 
 This project focuses on analysing Flipkart product data to understand product pricing, discounts, ratings, categories, brands, and seller performance.
 
-I used Python and Pandas for data understanding and preprocessing, MySQL to store and manage the data, and SQL to perform business-related analysis. The project also includes a Streamlit application for exploring product information and viewing analysis results.
+I used Python and Pandas for data understanding, cleaning, preprocessing and analysis. MySQL to store and manage the data and SQL to perform business-related analysis. I used Seaborn for data visualisation and Streamlit to build an interactive application for exploring product information and viewing analysis results.
 
 The main objective is to transform raw product data into meaningful information that can help understand product and seller performance.
 
 ## Tools and Technologies Used
 
-- **Python** – For data processing and analysis.
-- **Pandas** – For exploring, cleaning, and transforming datasets.
-- **Jupyter Notebook** – For data understanding, preprocessing, and database-related work.
-- **MySQL** – For storing and managing project data.
-- **SQL** – For querying and analysing product information.
-- **Streamlit** – For the interactive application and data exploration.
-- **Git and GitHub** – For version control and project documentation.
+- **Python** – Data processing and analysis.
+- **Pandas** – Data exploration, cleaning and transformation.
+- **Jupyter Notebook in VS Code** – Data understanding, preprocessing.
+- **MySQL** – Storing and managing project data.
+- **SQL** – Querying and analysing product information.
+- **Seaborn** – Creating statistical charts and visualisations.
+- **Streamlit** – Building the interactive dashboard and data exploration application.
+- **Visual Studio Code** – Project development and file management.
+- **Git and GitHub** – Version control and project documentation.
 
 ## Datasets
 
 The project uses three source datasets:
 
-- **`flipkart_other_products.csv`** – Contains product information such as product name, category, sub-category, brand, retail price, discount price, discount percentage, ratings, review counts, seller name, and stock status.
+- **`flipkart_other_products.csv`** – Contains product information such as product name, category, sub-category, brand, retail price, discount price, discount percentage, ratings, review counts, seller name and stock status.
 - **`flipkart_category_catalog.json`** – Contains product catalogue information, including product and category details. The JSON data is converted into a tabular format for analysis.
 - **`flipkart_seller_performance.json`** – Contains seller-related information used for examining seller performance.
 
-These datasets are inspected and prepared before being used for further analysis.
+The source datasets are inspected and prepared before being used for further analysis.
 
-## Project Workflow
+## Project Workflow and Phase Mapping in VS Code
 
-### 1. Data Understanding
+## Phase 1: Data Understanding
 
 - Loaded and inspected the available CSV and JSON datasets.
 - Checked dataset shapes, column names, and data types.
 - Explored the data to understand its structure and contents.
 
-### 2. Data Cleaning and Preprocessing
+**Main file:** `notebooks/data_understanding.ipynb`
+
+## Phase 2: Data Cleaning and Preprocessing
 
 - Checked for missing values and duplicate records.
 - Reviewed data types and inconsistent values.
 - Prepared the data for further analysis.
 - Converted JSON data into tabular formats where required.
 
-### 3. MySQL Database
+**Main file:** `notebooks/data_clean_and_preprocessing.ipynb`
+
+## Phase 3: MySQL Database
 
 - Set up the MySQL database for the project.
 - Prepared the data for loading into database tables.
 - Used MySQL to organise and access the project data.
 
-### 4. SQL Analysis
+**Main file:** `MYSQL WORKBENCH`-- NOT PRESENT IN VSCODE
+```
+###CREATE DATABASE 
 
-- Worked with SQL queries to explore product information.
+CREATE DATABASE FLIPKART_ANALYTICS_DB;
+USE FLIPKART_ANALYTICS_DB;
+
+###CREATE A TABLE --> flipkart_products
+
+CREATE TABLE flipkart_products (
+product_id int PRIMARY KEY,
+product_name varchar(500),
+category varchar(150),
+sub_category varchar(150),
+brand varchar(150),
+retail_price float,
+discount_price float,
+discount_percentage float,
+discount_amount float,
+price_difference float,
+rating float,
+num_reviews int,
+seller_name varchar(150),
+stock_status varchar(50),
+rating_category varchar(50)
+);
+
+###CREATE A TABLE --> category_catalog
+
+CREATE TABLE category_catalog(
+product_id int 	primary	key,
+product_name varchar(270),
+brand varchar(150),
+retail_price float,
+discount_price float,
+discount_percentage float,
+discount_amount float,
+rating float,
+review_count int,
+product_url text
+);
+
+###CREATE A TABLE --> seller_performance
+
+CREATE TABLE seller_performance(
+product_id int, 
+product_name varchar(250),
+rating float,
+review_count int,
+stock_status varchar(250),
+rating_category varchar(250),
+seller_name varchar(300)
+);
+
+show tables;
+
+### CHECK FOR FLIPKART_PRODUCTS
+
+SELECT COUNT(*) AS total_rows
+FROM flipkart_products;
+DESCRIBE flipkart_products;
+SELECT * FROM flipkart_products
+LIMIT 10;
+
+### CHECK FOR CATEGORY_COLUMN
+
+SELECT COUNT(*) AS total_records
+FROM category_catalog;
+DESCRIBE category_catalog;
+SELECT * FROM category_catalog
+LIMIT 10;
+
+### CHECK FOR SELLER_PERFORMANCE
+
+SELECT COUNT(*) AS total_records
+FROM seller_performance;
+DESCRIBE seller_performance;
+SELECT * FROM seller_performance
+LIMIT 10;
+
+### CHECK FOR NULL VALUES
+
+SELECT SUM(product_id IS NULL) AS null_product_ids, SUM(product_name IS NULL) AS null_product_names, SUM(brand IS NULL) AS null_brands
+FROM flipkart_products;
+
+### REVIEW COUNT AS NUM REVIEWS
+### CHANGES IN CATEGORY_CATALOG AND SELLER_PERFORMANCE
+
+### CATEGORY_CATALOG
+
+ALTER TABLE category_catalog RENAME COLUMN review_count TO num_reviews;
+
+### SELLER_PERFORMANCE 
+
+ALTER TABLE seller_performance RENAME COLUMN review_count TO num_reviews;
+
+DESCRIBE category_catalog;
+DESCRIBE seller_performance;
+DESCRIBE flipkart_products;
+```
+
+## Phase 4: SQL Analysis
+
+- Used SQL queries to explore product information.
 - Analysed prices, discounts, categories, brands, ratings, and review counts.
 - Worked on database operations and queries related to product information.
 - Explored seller-related information and product availability where supported by the data.
 
-### 5. Data Visualisation
+**Main location:** `sql/mysql_data_loading.ipynb`
+
+## Phase 5: Streamlit Application
+
+- Built an interactive application using Streamlit.
+- Included product data exploration and database operations implemented in the application.
+- Organised the interface to make available information easier to access.
+- Added dashboard and data exploration features.
+
+**Main file:** `app.py`
+
+**Note:** Streamlit was used for the interactive dashboard. Power BI was not used to build the dashboard.
+
+## Phase 6: Seaborn Visualisation
 
 - Used Python-based visualisation to explore patterns in the data.
-- Created a dedicated `Visualization/` folder for the visualisation notebook.
-- Used charts and visual outputs to make data patterns easier to understand.
+- Created charts to examine product, category, pricing, discount, rating, and seller-related information.
+- Used Seaborn visualisations to make data patterns easier to understand.
 
-### 6. Streamlit Application
+**Main location:** `Visualization/Data_Visualization.ipynb`
 
-- Used Streamlit to build an interface for exploring product information.
-- Included product data exploration and database operations implemented in the application.
-- Organised the interface to make the available information easier to access.
+**Note:** Seaborn was used for visualisation instead of Power BI.
 
 ## Project Screenshots
 
-The `output_screenshots/` and `sql/screenshots/` folders contain screenshots of selected code, outputs, and application screens from the project.
+The `output_screenshots/` and `sql/screenshots/` folders contain screenshots of selected code, outputs, SQL queries, and application screens from the project.
 
-I added these screenshots to provide a quick visual reference for the work completed during the project, especially for reviewers who want to understand the results without opening every notebook.
-
-The screenshots include:
-
-- **Data Understanding:** Selected notebook code and outputs showing the dataset inspection and exploration process.
-- **SQL Work:** Screenshots of SQL queries and their corresponding outputs.
-- **Database Operations:** Selected screenshots showing CRUD operations and their outputs in the application.
-- **Data Explorer:** Screenshots showing the product data exploration interface.
-- **Streamlit Dashboard:** A screenshot of the dashboard interface.
-
-These screenshots are supplementary documentation. The original notebooks and application code remain available in their respective project folders.
+These screenshots provide a quick visual reference for reviewers. The original notebooks and application code remain available in their respective project folders.
 
 ## Getting Started
 
@@ -98,43 +206,38 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 ### 2. Create and Activate a Virtual Environment
 ### 3. Install Dependencies
-### 4. Configure the MySQL Connection
+### 4. Configure the MySQL Connection -> 
+`config.json`
 
 **Important:** The actual `config.json` file is excluded from Git tracking through `.gitignore` because it contains database credentials. Do not upload your real password or other secrets to this public repository.
 
-Anyone setting up the project should create their own local `config.json` using their own MySQL credentials.
+Anyone setting up the project should create their own local `config.json` and configure their MySQL connection.
 
 ### 5. Run the Streamlit Application
-
-## What This Project Helps Analyse
-
-The project provides a foundation for exploring:
-
-- Product pricing and discount patterns.
-- Product distribution across categories and brands.
-- Customer ratings and review counts.
-- Seller-related performance information.
-- Product availability and stock status.
-
-Any conclusions or business recommendations should be based on the actual results obtained from the datasets, database queries, and visualisations.
+Make sure MySQL is running and the local database configuration is correct before launching the application.
 
 ## Notes and Project Documentation
 
-- The original notebooks are maintained in the `notebooks/`, `sql/`, and `Visualization/` folders.
-- Screenshots are included separately to make selected code and outputs easier to review.
-- The screenshots document the work performed; they do not replace the original code or notebooks.
+- The data understanding and preprocessing work is documented in `notebooks/`.
+- Database loading and SQL-related work is documented in `sql/`.
+- Seaborn visualisation work is organised in `Visualization/`.
+- The Streamlit application is maintained in `app.py`.
+- Supporting screenshots are stored in `output_screenshots/` and `sql/screenshots/`.
 - The `.gitignore` file excludes local environment files, Python cache files, and the private `config.json` file.
-- Database credentials should be configured locally and must not be committed to GitHub.
+- Database credentials must be configured locally and must not be committed to GitHub.
+- **Visualisation:** Seaborn was used instead of Power BI.
+- **Dashboard:** Streamlit was used for the interactive dashboard.
 
 ## Current Project Status
 
-The repository contains the project datasets, data understanding notebook, SQL and database-loading work, visualisation notebook, Streamlit application, and supporting screenshots.
+The repository contains the source datasets, data understanding notebook, database loading and SQL work, Seaborn visualisation notebook, Streamlit application, supporting screenshots and project documentation.
 
-The project files and documentation are maintained in GitHub to make the workflow and outputs easier to review.
+The project files and documentation are maintained on GitHub to make the workflow and outputs easier to review.
 
 ## Author
 
 **Ritesh Kumar Sahoo**
 
-- **GitHub Profile:** https://github.com/Riteshksahoo
-- **Project Repository:** https://github.com/Riteshksahoo/Flipkart_Product_Analytics_Business_Intelligence_Dashboard
+**GitHub Profile:** `https://github.com/Riteshksahoo`
+
+**Project Repository:** `https://github.com/Riteshksahoo/Flipkart_Product_Analytics_Business_Intelligence_Dashboard`
